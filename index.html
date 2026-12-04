@@ -1,9 +1,11 @@
 <head>
     <meta charset="utf-8" />
-    <title>主页面</title>
+    <title>空地一体实验数据上传</title>
 </head>
 <body>
     <script>
-        window.location.replace('https://openhutb.github.io/doc' + window.location.search)
+        // 实验平台转发的带 ticket 请求：转到学院服务器页面（同源调用 /api/upload）
+        // 服务器当前只开放 18000 端口；443 开放后可改为 https://open.hutb.edu.cn/score/
+        window.location.replace('http://open.hutb.edu.cn:18000/score/' + window.location.search);
     </script>
 </body>
