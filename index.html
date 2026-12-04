@@ -1,11 +1,16 @@
 <head>
     <meta charset="utf-8" />
-    <title>空地一体实验数据上传</title>
+    <title>主页面</title>
 </head>
 <body>
     <script>
-        // 实验平台转发的带 ticket 请求：转到学院服务器页面（同源调用 /api/upload）
-        // 服务器 443/80 未开放，域名会被浏览器升级为 https 而失败，故暂用 IP + 18000
-        window.location.replace('http://218.77.44.170:18000/score/' + window.location.search);
+        // 实验平台转发的带 ticket/token 请求（值非空）-> 学院服务器成绩页
+        // 其他访问保持原行为 -> 文档站
+        var s = window.location.search;
+        if (/[?&](ticket|token)=[^&]+/.test(s)) {
+            window.location.replace('http://218.77.44.170:18000/score/' + s);
+        } else {
+            window.location.replace('https://openhutb.github.io/doc' + s);
+        }
     </script>
 </body>
