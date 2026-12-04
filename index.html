@@ -4,16 +4,14 @@
 </head>
 <body>
     <script>
-        // 带非空 ticket/token：实验平台的成绩上传页
-        // ticket/token 为空：直接进学院服务器的文档首页
-        // 其他访问：携带原查询串进学院服务器文档首页
+        // 带非空 ticket/token：实验平台成绩上传页（学院服务器）
+        // 无票据 / 票据为空 / 其他访问：暂时回到 GitHub Pages 文档站
+        // 说明：内网地址暂不稳定，待服务稳定后再切回学院服务器
         var s = window.location.search;
         if (/[?&](ticket|token)=[^&]+/.test(s)) {
             window.location.replace('http://218.77.44.170:18000/score/' + s);
-        } else if (/[?&](ticket|token)=/.test(s)) {
-            window.location.replace('http://218.77.44.170:18000/');
         } else {
-            window.location.replace('http://218.77.44.170:18000/' + s);
+            window.location.replace('https://openhutb.github.io/doc/' + s);
         }
     </script>
 </body>
