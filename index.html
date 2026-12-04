@@ -4,10 +4,10 @@
 </head>
 <body>
     <script>
-        // 实验平台转发的带 ticket/token 请求 -> 学院服务器成绩页
-        // 其他访问（无参数）保持原行为 -> 文档站
+        // 实验平台转发的带 ticket/token 请求（值非空）-> 学院服务器成绩页
+        // 其他访问保持原行为 -> 文档站
         var s = window.location.search;
-        if (/[?&](ticket|token)=/.test(s)) {
+        if (/[?&](ticket|token)=[^&]+/.test(s)) {
             window.location.replace('http://218.77.44.170:18000/score/' + s);
         } else {
             window.location.replace('https://openhutb.github.io/doc' + s);
