@@ -9,7 +9,7 @@
         // 说明：内网地址暂不稳定，待服务稳定后再切回学院服务器
         var s = window.location.search;
         if (/[?&](ticket|token)=[^&]+/.test(s)) {
-            window.location.replace('https://open.hutb.edu.cn/score/score/' + s);
+            window.location.replace('https://open.hutb.edu.cn/score/' + s);
         } else {
             window.location.replace('https://openhutb.github.io/doc/' + s);
         }
